@@ -1,88 +1,105 @@
 # Maintenance-Chatbot
 Multimodal RAG system that understands industrial manuals where critical knowledge lives inside images and tables, not just text, and delivers maintenance answers with the exact machine visuals technicians need.”
-<img width="1367" height="915" alt="Screenshot 2026-01-26 122905" src="https://github.com/user-attachments/assets/d74edea2-856f-49ac-9af4-4f385fdf71de" />
-Industrial machine manuals are highly unstructured:
+<img width="501" height="488" alt="Screenshot 2026-01-20 115838" src="https://github.com/user-attachments/assets/eeaf37b6-d65c-415a-8a9b-fd5268d93a0a" />
 
-critical information is scattered across text, tables, scanned images, and HMI screenshots
+<img width="501" height="488" alt="Screenshot 2026-01-20 115838" src="https://github.com/user-attachments/assets/3e868ed8-0692-4c56-b128-2d4592175354" />
 
-many alarm codes and troubleshooting steps exist only inside images or scanned tables
+Project Overview
 
-traditional RAG systems fail because they only work well on clean text
+Industrial machine manuals are highly unstructured. Important information such as alarm codes, troubleshooting steps, wiring diagrams, and maintenance procedures often appear inside scanned tables or images rather than clean text.
 
-This project implements a true multimodal Retrieval-Augmented Generation (RAG) pipeline that can understand and retrieve knowledge from PDFs, images, tables, and Excel files, enabling maintenance teams to ask simple questions and get accurate, actionable answers.
+Traditional RAG systems fail in this environment because they only work well on text.
 
-🚀 What Makes This Project Different from a “Simple RAG”
+This project implements a true multimodal RAG pipeline capable of understanding and retrieving knowledge from:
 
-This is not a basic text-only RAG built from tutorials.
+Text paragraphs
 
-❌ Typical RAG Systems
+Structured and semi-structured tables
 
-Only embed text
+Scanned tables stored as images
 
-Ignore images or treat them as attachments
+Machine UI / HMI screenshots
 
-Fail on scanned manuals and alarm tables
+Excel-based maintenance and breakdown data
 
-Break when documents are highly unstructured
+The system allows maintenance teams to ask simple questions and receive accurate answers with relevant images and tables.
 
-✅ This System
+Why This Is Not a “Simple RAG”
 
-Retrieves text, tables, and images together
+Typical RAG systems:
 
-Extracts knowledge from image-based tables using OCR
+  Only embed text
+  
+  Ignore images or treat them as attachments
+  
+  Fail on scanned manuals
+  
+  Cannot answer questions from image-based tables
 
-Understands alarm codes, machine screens, and maintenance procedures
+This system:
 
-Uses vision models only when needed, not blindly
+  Retrieves text, tables, and images together
+  
+  Extracts text from image-based tables using OCR
+  
+  Uses contextual grounding around images
+  
+  Applies vision-based relevance scoring before displaying images
+  
+  Is designed for real factory usage, not demos
 
-Designed for real factory usage, not demos
+High-Level Architecture
 
-<img width="742" height="488" alt="image" src="https://github.com/user-attachments/assets/b50b07e6-b3e7-48da-b1c2-ee454ea357e3" />
+<img width="770" height="542" alt="image" src="https://github.com/user-attachments/assets/51460dca-f5f5-41a6-90f0-21d9b0287c89" />
 
+Input sources:
 
-🔍 Key Features
-📄 Multimodal Document Understanding
+PDFs (digital and scanned)
 
-Processes PDFs, scanned documents, images, tables, and Excel files
+Images and HMI screenshots
 
-Handles manuals with mixed layouts and broken structure
+Excel files
 
-🖼️ Image-Aware Retrieval
+Parsing and preprocessing:
 
-Extracts OCR text from image-based tables and screens
+Document partitioning using Unstructured
 
-Grounds each image with nearby contextual text
+Separation of text, tables, and images
 
-Stores image knowledge semantically for retrieval
+OCR extraction for image-based tables
 
-👁️ Vision-Based Relevance Verification
+Context collection around images
 
-Retrieved images are re-ranked using a vision LLM
+Storage:
 
-Only images above a confidence threshold are shown
+Text and tables stored as embeddings in a vector store
 
-Prevents irrelevant image noise in responses
+Image knowledge stored using OCR + contextual text
 
-🧰 Maintenance-Focused Design
+Original images stored separately in a document store
 
-Optimized for alarm codes, troubleshooting tables, SOPs
+Query flow:
 
-Reduces dependency on manual document search
+User query is embedded and searched against the vector store
 
-Helps engineers diagnose issues faster
+Relevant text, tables, and images are retrieved
 
-🛠️ Tech Stack
+Images are re-ranked using a vision-capable LLM
 
-Python
+Only images above a relevance threshold are shown
 
-LangChain
+Final answer is generated using grounded context
 
-Chroma Vector Store
+Key Features
 
-Tesseract OCR
+Multimodal retrieval across text, tables, and images
 
-LLMs (Chat-based & Vision-based)
+OCR-based understanding of scanned tables
 
-Pandas / SQL (for Excel & structured data)
+Context-aware image grounding
 
-Streamlit (UI layer)
+Vision-based relevance filtering for images
+
+Designed specifically for maintenance and troubleshooting workflows
+
+Supports Excel-based operational and breakdown data
