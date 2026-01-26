@@ -1,7 +1,7 @@
 # Maintenance-Chatbot
 Multimodal RAG system that understands industrial manuals where critical knowledge lives inside images and tables, not just text, and delivers maintenance answers with the exact machine visuals technicians need.”
 
-<img width="501" height="488" alt="Screenshot 2026-01-20 115838" src="https://github.com/user-attachments/assets/3e868ed8-0692-4c56-b128-2d4592175354" />
+<img width="501" height="419" alt="Screenshot 2026-01-20 115838" src="https://github.com/user-attachments/assets/7d970fa2-93c8-4d12-ab97-fde5a13fa846" />
 
 ## Project Overview
 
